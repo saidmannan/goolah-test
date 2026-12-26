@@ -23,7 +23,7 @@ jobs:
           python3 - <<'PY'
           import re, pathlib
           html = pathlib.Path('index.html').read_text(encoding='utf-8')
-          blocks = re.findall(r'<script(?:\\s[^>]*)?>([\\s\\S]*?)</script>', html, re.I)
+          blocks = re.findall(r'<script[^>]*>(.*?)</script>', html, re.S | re.I)
           scripts = [b for b in blocks if b.strip()]
           assert scripts, 'No inline scripts found'
           for i, script in enumerate(scripts):
