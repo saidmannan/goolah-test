@@ -471,7 +471,7 @@ function loadSunsetTrees(){
  sunsetTreesLoading=true;
  if(!THREE.GLTFLoader){sunsetTreesLoading=false;console.error('GLTFLoader r128 unavailable');return}
  var loader=new THREE.GLTFLoader();
- loader.load('assets/trees/tree_small_02/tree_small_02_optimized.glb?v=2',function(gltf){
+ loader.load('assets/trees/tree_small_02/tree_small_02_optimized.glb?v=3',function(gltf){
   try{
    var model=gltf.scene;model.updateMatrixWorld(true);
    var box=new THREE.Box3().setFromObject(model),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
