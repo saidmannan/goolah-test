@@ -527,7 +527,7 @@ function loadSunsetTrees(){
    if(!meshCount)throw new Error('Pine model contains no meshes');
    var positions=[[-7.2,-16],[7.2,-16],[-7.2,-8],[7.2,-8],[-7.2,0],[7.2,0],[-7.2,8],[7.2,8]];
    positions.forEach(function(p){var tree=master.clone(true);tree.position.set(p[0],0,p[1]);SUNSET_TREES.add(tree)});
-   sunsetTreesReady=true;SUNSET_TREES.visible=arSel===6;
+   sunsetTreesReady=true;SUNSET_TREES.visible=true;
   }catch(e){console.error('Sunset pine setup failed:',e);sunsetTreesLoading=false}
  },undefined,function(err){sunsetTreesLoading=false;console.error('Sunset pine load failed:',err)});
 }
