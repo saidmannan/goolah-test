@@ -18,6 +18,19 @@ jobs:
           curl -fL "https://raw.githubusercontent.com/saidmannan/New-goolah-bazy-preview/main/vendor/GLTFLoader-r128.js" -o vendor/GLTFLoader-r128.js
           test "$(stat -c%s assets/trees/tree_small_02/tree_small_02_optimized.glb)" -gt 8000000
           test "$(stat -c%s vendor/GLTFLoader-r128.js)" -gt 50000
+      - name: Syntax-check every inline JavaScript block
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          html = pathlib.Path('index.html').read_text(encoding='utf-8')
+          blocks = re.findall(r'<script(?:\\s[^>]*)?>([\\s\\S]*?)</script>', html, re.I)
+          scripts = [b for b in blocks if b.strip()]
+          assert scripts, 'No inline scripts found'
+          for i, script in enumerate(scripts):
+              pathlib.Path(f'/tmp/game-inline-{i}.js').write_text(script, encoding='utf-8')
+          print(f'Extracted {len(scripts)} inline scripts')
+          PY
+          for f in /tmp/game-inline-*.js; do node --check "$f"; done
       - name: Commit imported assets
         run: |
           git config user.name "github-actions[bot]"
