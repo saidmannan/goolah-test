@@ -181,9 +181,9 @@ var TC=[{n:'آبی',c:0x3a6fd0,t:'#2e5fbd',g:'#3a6fd0',r:.12,cc:.4,e:2},{n:'قر
 for(var i=0;i<4;i++){var m=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({color:tints[i<2?0:1],metalness:1,roughness:.07,clearcoat:.4,clearcoatRoughness:.03,envMap:env,envMapIntensity:2}));
  var sh=new THREE.Mesh(bl,bm);sh.rotation.x=-Math.PI/2;S.add(sh);
  m.castShadow=true;S.add(m);balls.push({m:m,sh:sh,p:new THREE.Vector3(),v:new THREE.Vector3(),team:i<2?0:1,r:BR,rest:true,thrown:false})}
-var SZ=[1,1.5,2],szSel=[0,0];
+var SZ=[1,1.5,2],szSel=0;
 function applySize(){balls.forEach(function(b){
-  var k=role?1:SZ[szSel[b.team]];
+  var k=role?1:SZ[szSel];
   b.r=BR*k;b.m.scale.setScalar(k);b.sh.scale.setScalar(k);
   if(b.rest){b.p.y=H(b.p.x,b.p.z)+b.r;b.m.position.copy(b.p)}});}
 var cur=0,hits=0,lastEv='',viewMats=false;
@@ -540,9 +540,8 @@ wr.appendChild(rowOf('تعداد بازیکنان (بقیه با هوش مصنو
 stP.appendChild(rowOf('سختی',['آسان','متوسط','سخت'],function(){return dif},function(k){dif=k;lsSet('gb_dif',k);db.textContent='سختی: '+dn[k]}));stP.appendChild(rowOf('خط راهنما',['روشن','خاموش'],function(){return gl?0:1},function(k){gl=(k===0);gb.textContent='خط راهنما: '+(gl?'روشن':'خاموش')}));
 stP.appendChild(ct);stP.appendChild(cp);
 stP.appendChild(rowOf('میدان',ARN,function(){return arSel},function(k){applyArena(k)}));
-['اندازه گله تیم اول','اندازه گله تیم دوم'].forEach(function(t,tm){
-  stP.appendChild(rowOf(t,['معمولی','یک‌ونیم برابر','دو برابر'],
-  function(){return szSel[tm]},function(k){szSel[tm]=k;applySize()}));});
+stP.appendChild(rowOf('اندازه گله‌ها در هر دو تیم',['معمولی','یک‌ونیم برابر','دو برابر'],
+  function(){return szSel},function(k){szSel=k;applySize()}));
 var APP_VERSION='1.0.0',CONTACT_EMAIL='s.mannan.q@gmail.com',PRIVACY_URL='https://saidmannan.github.io/New-goolah-bazy/privacy.html';
 var Hp=null;try{if(window.Capacitor&&Capacitor.registerPlugin)Hp=Capacitor.registerPlugin('Haptics')}catch(e){}
 function buzz(ms){try{if(Hp&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())Hp.impact({style:ms>30?'HEAVY':'MEDIUM'});else if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
