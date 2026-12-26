@@ -478,7 +478,7 @@ function loadSunsetTrees(){
    if(box.isEmpty()||!isFinite(size.y)||size.y<.05)throw new Error('Invalid pine model bounds');
    model.position.x-=center.x;model.position.z-=center.z;model.position.y-=box.min.y;
    var master=new THREE.Group();master.add(model);master.scale.setScalar(4.5/size.y);
-   var meshCount=0;master.traverse(function(o){if(o.isMesh){meshCount++;o.visible=true;o.frustumCulled=false;o.castShadow=!lowEnd;o.receiveShadow=false;if(o.material){o.material.side=THREE.DoubleSide;o.material.needsUpdate=true}}});
+   var meshCount=0;master.traverse(function(o){if(o.isMesh){meshCount++;o.visible=true;o.frustumCulled=false;o.castShadow=false;o.receiveShadow=false;if(o.material){o.material.side=THREE.DoubleSide;o.material.needsUpdate=true}}});
    if(!meshCount)throw new Error('Pine model contains no meshes');
    var positions=[[-7.2,-16],[7.2,-16],[-7.2,-8],[7.2,-8],[-7.2,0],[7.2,0],[-7.2,8],[7.2,8]];
    positions.forEach(function(p){var tree=master.clone(true);tree.position.set(p[0],0,p[1]);SUNSET_TREES.add(tree)});
