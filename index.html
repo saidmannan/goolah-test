@@ -171,7 +171,7 @@ var line=new THREE.Mesh(new THREE.PlaneGeometry(10,.03),new THREE.MeshBasicMater
 
 /* balls */
 var balls=[],geo=new THREE.SphereGeometry(BR,40,28),bl=new THREE.CircleGeometry(BR*1.4,16),bm=new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.34,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
-var TC=[{n:'آبی',c:0x3a6fd0,t:'#2e5fbd',g:'#3a6fd0',r:.12,cc:.4,e:2},{n:'قرمز',c:0xd04a3a,t:'#c0392b',g:'#d04a3a',r:.12,cc:.4,e:2},{n:'نقره‌ای',c:0x585d65,t:'#3e4248',g:'radial-gradient(circle at 35% 30%,#b9bdc3,#6b7078 55%,#33363b)',r:.45,cc:0,e:.85},{n:'سبز',c:0x1fbf4a,t:'#138a34',g:'#1fbf4a',r:.12,cc:.4,e:2}],tcSel=[2,3],tints=[0x8d9299,0xb8860b];
+var TC=[{n:'آبی',c:0x3a6fd0,t:'#2e5fbd',g:'#3a6fd0',r:.12,cc:.4,e:2},{n:'قرمز',c:0xd04a3a,t:'#c0392b',g:'#d04a3a',r:.12,cc:.4,e:2},{n:'نقره‌ای',c:0x585d65,t:'#3e4248',g:'radial-gradient(circle at 35% 30%,#b9bdc3,#6b7078 55%,#33363b)',r:.45,cc:0,e:.85},{n:'سبز',c:0x1fbf4a,t:'#138a34',g:'#1fbf4a',r:.12,cc:.4,e:2},{n:'طلایی',c:0xe8ae22,t:'#9a7400',g:'radial-gradient(circle at 35% 30%,#fff1a8,#e8ae22 55%,#8a6208)',r:.1,cc:.5,e:2}],tcSel=[2,3],tints=[0x8d9299,0xb8860b];
 for(var i=0;i<4;i++){var m=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({color:tints[i<2?0:1],metalness:1,roughness:.07,clearcoat:.4,clearcoatRoughness:.03,envMap:env,envMapIntensity:2}));
  var sh=new THREE.Mesh(bl,bm);sh.rotation.x=-Math.PI/2;S.add(sh);
  m.castShadow=true;S.add(m);balls.push({r:BR,m:m,sh:sh,p:new THREE.Vector3(),v:new THREE.Vector3(),team:i<2?0:1,rest:true,thrown:false})}
